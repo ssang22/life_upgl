@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>영상 속 추천템 모음</title>
+    <style>
+      :root {
+        --bg: #0b0f1a;
+        --card: #141a2b;
+        --card-border: rgba(255, 255, 255, 0.08);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #ffe14d;
+        --accent-text: #111827;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Malgun Gothic', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        line-height: 1.5;
+      }
+      .wrap {
+        max-width: 540px;
+        margin: 0 auto;
+        padding: 28px 16px 64px;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .badge-top {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent);
+        background: rgba(255, 225, 77, 0.12);
+        border: 1px solid rgba(255, 225, 77, 0.3);
+        padding: 4px 12px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+      h1 {
+        font-size: 24px;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        margin-bottom: 6px;
+      }
+      .sub {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .disclosure {
+        margin: 16px 0 20px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--card-border);
+        font-size: 12px;
+        color: var(--muted);
+        text-align: center;
+      }
+      .search-box {
+        position: sticky;
+        top: 10px;
+        z-index: 20;
+        margin-bottom: 18px;
+      }
+      .search-box input {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(20, 26, 43, 0.92);
+        backdrop-filter: blur(10px);
+        color: var(--text);
+        font-size: 15px;
+        outline: none;
+      }
+      .search-box input:focus {
+        border-color: var(--accent);
+      }
+      .list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .card {
+        display: flex;
+        gap: 14px;
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 18px;
+        padding: 14px;
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.15s ease, border-color 0.15s ease;
+      }
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(255, 225, 77, 0.5);
+      }
+      .thumb {
+        position: relative;
+        width: 98px;
+        height: 98px;
+        border-radius: 14px;
+        overflow: hidden;
+        flex-shrink: 0;
+        background: #1e293b;
+      }
+      .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .num {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        background: var(--accent);
+        color: var(--accent-text);
+        font-weight: 900;
+        font-size: 13px;
+        padding: 2px 8px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      }
+      .info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-width: 0;
+      }
+      .name {
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+      }
+      .desc {
+        font-size: 13px;
+        color: var(--muted);
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        margin-bottom: 10px;
+      }
+      .cta-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .price {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .btn {
+        font-size: 13px;
+        font-weight: 800;
+        background: var(--accent);
+        color: var(--accent-text);
+        padding: 7px 12px;
+        border-radius: 10px;
+        white-space: nowrap;
+      }
+      .btn.pending {
+        background: rgba(255, 255, 255, 0.12);
+        color: var(--muted);
+      }
+      .empty {
+        text-align: center;
+        color: var(--muted);
+        padding: 40px 16px;
+        font-size: 14px;
+      }
+      footer {
+        margin-top: 36px;
+        text-align: center;
+        font-size: 12px;
+        color: #64748b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="badge-top">SHORTS PICKS</div>
+        <h1 id="site-title">영상 속 추천템 모음</h1>
+        <p class="sub">쇼츠에서 본 <strong>상품 번호</strong>를 검색하거나 아래에서 눌러주세요</p>
+      </header>
+
+      <div class="disclosure" id="disclosure">
+        이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      </div>
+
+      <div class="search-box">
+        <input id="q" type="search" placeholder="번호(예: 1) 또는 상품명 검색..." autocomplete="off" />
+      </div>
+
+      <div class="list" id="list"></div>
+
+      <footer>
+        <p id="updated"></p>
+      </footer>
+    </div>
+
+    <script>
+      let items = [];
+
+      function render(filter = '') {
+        const q = filter.trim().toLowerCase();
+        const filtered = items.filter((item) => {
+          if (!q) return true;
+          const numStr = String(item.linkNumber);
+          return (
+            numStr === q ||
+            `${numStr}번`.includes(q) ||
+            (item.productName || '').toLowerCase().includes(q) ||
+            (item.summary || '').toLowerCase().includes(q) ||
+            (item.tags || []).some((t) => t.toLowerCase().includes(q))
+          );
+        });
+
+        const list = document.getElementById('list');
+        if (!filtered.length) {
+          list.innerHTML = '<div class="empty">일치하는 상품이 없습니다.</div>';
+          return;
+        }
+
+        list.innerHTML = filtered
+          .map((item) => {
+            const hasUrl = Boolean(item.affiliateUrl && item.affiliateUrl.startsWith('http'));
+            const tag = hasUrl ? 'a' : 'div';
+            const attrs = hasUrl
+              ? `href="${item.affiliateUrl}" target="_blank" rel="noopener noreferrer sponsored"`
+              : '';
+            return `
+              <${tag} class="card" ${attrs}>
+                <div class="thumb">
+                  ${item.image ? `<img src="${item.image}" alt="${item.productName}" loading="lazy" />` : ''}
+                  <span class="num">${item.linkNumber}번</span>
+                </div>
+                <div class="info">
+                  <div>
+                    <div class="name">${item.productName}</div>
+                    <div class="desc">${item.summary || ''}</div>
+                  </div>
+                  <div class="cta-row">
+                    <span class="price">${item.price || ''}</span>
+                    <span class="btn ${hasUrl ? '' : 'pending'}">${hasUrl ? '최저가 확인 ▶' : '링크 준비중'}</span>
+                  </div>
+                </div>
+              </${tag}>
+            `;
+          })
+          .join('');
+      }
+
+      fetch('./products.json?v=' + Date.now())
+        .then((r) => r.json())
+        .then((data) => {
+          if (data.channelTitle) document.getElementById('site-title').textContent = data.channelTitle;
+          if (data.updatedAt) {
+            document.getElementById('updated').textContent =
+              '최근 업데이트: ' + new Date(data.updatedAt).toLocaleDateString('ko-KR');
+          }
+          items = data.products || [];
+          // URL에 ?n=1 또는 #1 로 들어온 경우 바로 필터
+          const hashNum = location.hash.replace('#', '').trim();
+          const paramNum = new URLSearchParams(location.search).get('n') || hashNum;
+          if (paramNum) {
+            document.getElementById('q').value = paramNum;
+            render(paramNum);
+          } else {
+            render();
+          }
+        })
+        .catch(() => {
+          document.getElementById('list').innerHTML =
+            '<div class="empty">상품 목록을 불러오지 못했습니다.</div>';
+        });
+
+      document.getElementById('q').addEventListener('input', (e) => render(e.target.value));
+    </script>
+  </body>
+</html>
