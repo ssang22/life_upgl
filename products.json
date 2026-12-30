@@ -1,7 +1,25 @@
 {
   "channelTitle": "영상 속 추천템 모음",
-  "updatedAt": "2026-12-30T06:07:20.870Z",
+  "updatedAt": "2026-12-30T07:01:15.564Z",
   "products": [
+    {
+      "linkNumber": 2,
+      "productName": "트루비온 티나인 보풀제거기 TN-3000",
+      "summary": "보풀 핀 니트 버리지 마세요! 1분 만에 새 옷 되는 6중날 보풀제거기",
+      "price": "3만원대",
+      "affiliateUrl": "",
+      "image": "./images/item_2.jpg",
+      "tags": [
+        "보풀제거기",
+        "티나인TN3000",
+        "니트보풀",
+        "겨울꿀템",
+        "쿠팡추천템",
+        "Shorts"
+      ],
+      "shortsUrl": "",
+      "folder": "2026-12-30_tnine-tn3000"
+    },
     {
       "linkNumber": 1,
       "productName": "위즈웰 접이식 전기포트 WK3616",
